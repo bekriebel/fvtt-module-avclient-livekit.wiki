@@ -11,7 +11,7 @@ Assuming that there is an existing DNS A or CNAME record pointing at `foundry.ex
 
 ## Prepare the Server
 
-* Update existing software: `sudo apt update && sudo apt dist-upgrade -y`
+* Update existing server software: `sudo apt update && sudo apt dist-upgrade -y`
 
 * Open ports on the firewall
 
@@ -116,7 +116,7 @@ sudo ln -s /etc/nginx/sites-available/livekit-turn.example.com.conf /etc/nginx/s
 
 * Generate configuration and installation files: `sudo docker run --rm -it -v$PWD:/output livekit/generate`
   * Input primary domain name: `livekit.example.com`
-  * Input primary domain name: `livekit-turn.example.com`
+  * Input TURN server domain name: `livekit-turn.example.com`
   * Select `latest` version of LiveKit
   * Select `no` to use bundled copy of `Redis`
   * Select `Startup Shell Script`
