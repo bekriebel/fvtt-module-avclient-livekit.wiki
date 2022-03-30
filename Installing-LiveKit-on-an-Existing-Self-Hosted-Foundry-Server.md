@@ -124,6 +124,8 @@ sudo ln -s /etc/nginx/sites-available/livekit-turn.example.com.conf /etc/nginx/s
 
 * Change to the generated installation directory: `cd livekit.example.com`
 
+* Make install script executable: `sudo chmod +x init_script.sh`
+
 * Install LiveKit using the generated installation script: `sudo ./init_script.sh` \
 The script will install docker again. This is probably okay. YMMV.
 
