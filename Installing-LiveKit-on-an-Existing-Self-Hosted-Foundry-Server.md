@@ -16,6 +16,7 @@ Assuming that there is an existing DNS A or CNAME record pointing at `foundry.ex
 * Open ports on the firewall
 
 ```sh
+sudo ufw allow 22/tcp
 sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw allow 7881/tcp
