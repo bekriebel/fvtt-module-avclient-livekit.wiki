@@ -39,6 +39,7 @@ sudo mkdir /var/log/nginx/livekit-turn
 ```nginx
 server {
     listen 80;
+    listen [::]:80;
     server_name                 livekit.example.com;
 
     access_log                  /var/log/nginx/livekit/access.log;
@@ -67,6 +68,7 @@ server {
 ```nginx
 server {
     listen 80;
+    listen [::]:80;
     server_name                 livekit-turn.example.com;
 
     access_log                  /var/log/nginx/livekit-turn/access.log;
@@ -129,6 +131,38 @@ sudo ln -s /etc/nginx/sites-available/livekit-turn.example.com.conf /etc/nginx/s
 
 * Install LiveKit using the generated installation script: `sudo ./init_script.sh` \
 The script will install docker again. This is probably okay. YMMV.
+
+* Run `sudo -e /opt/livekit/docker-compose.yaml` to open the file in your favourite text editor using root priviledges and comment out the entire caddy block. The file should now look something like this:
+
+```
+# LiveKit requires host networking, which is only available on Linux
+# This compose will not function correctly on Mac or Windows
+version: "3.9"
+services:
+  #  caddy:
+  #    image: livekit/caddyl4
+  #    command: run --config /etc/caddy.yaml --adapter yaml
+  #    restart: unless-stopped
+  #    network_mode: "host"
+  #    volumes:
+  #      - ./caddy.yaml:/etc/caddy.yaml
+  #      - ./caddy_data:/data
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    restart: unless-stopped
+    network_mode: "host"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+  redis:
+    image: redis:6-alpine
+    command: redis-server /etc/redis.conf
+    network_mode: "host"
+    volumes:
+      - ./redis.conf:/etc/redis.conf
+```
+
+* Restart livekit using `service livekit-docker restart` for Debian or `systemctl restart livekit-docker` for Ubuntu.
 
 ## Install LiveKit Module for Foundry
 
