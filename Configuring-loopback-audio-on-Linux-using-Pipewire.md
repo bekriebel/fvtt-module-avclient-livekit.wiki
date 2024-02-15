@@ -1,6 +1,6 @@
 ## Overview
 
-In the **Music Mode** use case, it is usually necessary to redirect sound from an audio sink to an audio source. This allows a music playback application to specify a Loopback device for output and a browser connected to FoundryVTT can specify the Loopback source for capture music and stream to the livekit server.
+In the **Audio Music Mode** use case, it is usually necessary to redirect sound from an audio sink to an audio source. This allows a music playback application to specify a Loopback device for output and a browser connected to FoundryVTT can specify the Loopback source for capture music and stream to the livekit server.
 
 ## Configure loopback support
 
